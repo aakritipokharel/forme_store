@@ -106,7 +106,7 @@ export function CartProvider({ children }) {
     }
 
     if (!userId) {
-      replaceItems([]);
+      replaceItems(readGuestCart());
       setError('');
       setIsLoading(false);
       return () => {

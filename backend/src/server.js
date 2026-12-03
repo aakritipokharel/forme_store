@@ -1,3 +1,9 @@
+
+const dns = require('node:dns');
+
+// Fix DNS resolution for MongoDB Atlas
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 require('dotenv').config();
 
 const app = require('./app');
@@ -12,6 +18,7 @@ const startServer = async () => {
     }
 
     await connectDatabase();
+
     app.listen(port, () => {
       console.log(`Server listening on http://localhost:${port}`);
     });

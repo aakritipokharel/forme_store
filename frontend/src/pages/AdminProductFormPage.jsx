@@ -146,11 +146,10 @@ function AdminProductFormPage() {
           <label>Price (NPR)<input name="price" type="number" min="0" step="0.01" value={product.price} required onChange={updateProduct} /></label>
           <label>Stock quantity<input name="stock" type="number" min="0" step="1" value={product.stock} required onChange={updateProduct} /></label>
           <label>Category
-            <select name="category" value={product.category} required onChange={updateProduct}>
-              <option value="">Select category</option>
-              {product.category && !categories.some((item) => item.name === product.category) && <option value={product.category}>{product.category}</option>}
-              {categories.map((item) => <option key={item._id} value={item.name}>{item.name}</option>)}
-            </select>
+            <input name="category" list="admin-product-categories" value={product.category} required onChange={updateProduct} />
+            <datalist id="admin-product-categories">
+              {categories.map((item) => <option key={item._id} value={item.name} />)}
+            </datalist>
           </label>
           <label>Collection
             <select name="gender" value={product.gender} required onChange={updateProduct}>
